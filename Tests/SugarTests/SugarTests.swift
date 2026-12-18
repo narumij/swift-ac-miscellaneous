@@ -14,6 +14,11 @@ final class SugarTests: XCTestCase {
     XCTAssertEqual([1, 2].resized(4), [1, 2, 0, 0])
   }
 
+  func testTransposedEmptySequenceReturnsNoRows() {
+    XCTAssertEqual([[Int]]().transposed(), [])
+    XCTAssertEqual([[Int]()].transposed(), [])
+  }
+
   func testTransposedJaggedSequenceStopsAtShortestRow() throws {
     let source = [
       [1, 2, 3],

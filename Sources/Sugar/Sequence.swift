@@ -38,7 +38,8 @@ extension Sequence where Element: BinaryInteger {
 extension Array where Element: IteratorProtocol {
   @inlinable
   mutating func next() -> [Element.Element]? {
-    indices
+    guard !isEmpty else { return nil }
+    return indices
       .map { self[$0].next() }
       .reduce([]) { partial, item in
         guard let partial, let item else { return nil }
