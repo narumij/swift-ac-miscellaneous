@@ -8,11 +8,7 @@ let package = Package(
     .library(name: "Miscellaneous", targets: ["Miscellaneous"])
   ],
   targets: [
-    .target(name: "Miscellaneous", dependencies: ["Idioms", "Sugar", "Recipes"]),
-    .target(name: "Recipes"),
+    .target(name: "Miscellaneous", dependencies: ["Idioms"]),
     .target(name: "Idioms"),
-    .target(name: "Sugar"),
-    .testTarget(name: "RecipesTests", dependencies: ["Recipes"]),
-    .testTarget(name: "SugarTests", dependencies: ["Sugar"]),
   ]
 )
